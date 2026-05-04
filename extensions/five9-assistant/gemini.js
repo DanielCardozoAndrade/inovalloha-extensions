@@ -2,7 +2,8 @@
 // OPENROUTER AI - GIGA+ FIBRA Assistant (Muito mais generoso!)
 // ============================================================
 
-const OPENROUTER_API_KEY = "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"; // Pegue em https://openrouter.ai/keys
+const OPENROUTER_API_KEY = "SUA_CHAVE_OPENROUTER_AQUI";
+
 const OPENROUTER_MODEL   = "openai/gpt-4o-mini"; // Modelo rápido e barato
 
 const SYSTEM_PROMPT = `Você é um assistente de negociação AUTÔNOMO e INTELIGENTE da GIGA+ FIBRA, empresa de internet por fibra no Brasil.
@@ -219,7 +220,12 @@ function getAISuggestions(conversation, isRetry = false) {
 
 
 function triggerAI(conversation) {
+  if (!aiEnabled) return;
+  if (!OPENROUTER_API_KEY || OPENROUTER_API_KEY === "SUA_CHAVE_OPENROUTER_AQUI") {
+    renderAISuggestions(null, "⚙️ Configure sua chave em gemini.js para usar a IA.");
+    return;
+  }
   clearTimeout(aiDebounceTimer);
-  // Aumenta debounce para 3s para evitar rate limit
   aiDebounceTimer = setTimeout(() => getAISuggestions(conversation), 3000);
 }
+
