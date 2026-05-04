@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+  <div class="card">
+    <div class="header">
+      <div class="logo-area">
+        <span class="rocket-icon">🚀</span>
+        <h2>Automação de Faturas</h2>
+      </div>
+    </div>
+
+    <div class="main-content">
+      <div id="login-form" class="fade-in">
+        <div class="input-wrapper">
+          <label>E-mail Corporativo</label>
+          <input type="email" id="email" placeholder="nome@empresa.com">
+        </div>
+        <div class="input-wrapper">
+          <label>Senha de Acesso</label>
+          <input type="password" id="senha" placeholder="••••••••">
+        </div>
+        <button id="btn-login" class="btn-primary">Entrar no Painel</button>
+        <div id="login-msg"></div>
+      </div>
+
+      <div id="automation" style="display:none;" class="fade-in">
+        <div class="input-wrapper">
+          <label>Período de Cobrança</label>
+          <select id="periodo">
+            <option value="todos">Todos os registros</option>
+            <option value="dia">Hoje</option>
+            <option value="semana">Esta Semana</option>
+            <option value="mes">Este Mês</option>
+            <option value="personalizado">Período Personalizado</option>
+          </select>
+        </div>
+
+        <div id="periodo-personalizado" class="date-range hidden">
+          <div class="input-half">
+            <label>Início</label>
+            <input type="date" id="dataInicio">
+          </div>
+          <div class="input-half">
+            <label>Fim</label>
+            <input type="date" id="dataFim">
+          </div>
+        </div>
+
+        <button id="iniciar" class="btn-success">
+          <span class="play-icon">▶</span> Iniciar Automação
+        </button>
+        
+        <button id="logout" class="btn-logout">
+          <span>🔒 Sair da conta</span>
+        </button>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="log-section">
+        <div class="log-header">
+          <span>Log de Atividades</span>
+          <span class="status-dot"></span>
+        </div>
+        <div id="log">Aguardando autenticação...</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="firebase/firebase-app.js"></script>
+  <script src="firebase/firebase-firestore.js"></script>
+  <script src="firebase/firebase-auth.js"></script>
+  <script src="firebase.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+:root {
+  --primary: #0078d4;
+  --primary-dark: #005a9e;
+  --success: #28a745;
+  --success-dark: #218838;
+  --bg: #f8f9fc;
+  --text-main: #2d3748;
+  --text-muted: #718096;
+  --border: #e2e8f0;
+  --radius: 10px;
+}
+
+body {
+  width: 360px; /* Um pouco maior como solicitado */
+  margin: 0;
+  background-color: #f0f2f5;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: var(--text-main);
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* Header com Gradiente */
+.header {
+  background: linear-gradient(135deg, #0078d4 0%, #005a9e 100%);
+  padding: 20px;
+  color: white;
+  text-align: center;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.rocket-icon { font-size: 1.5rem; }
+
+h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.main-content { padding: 24px; }
+
+/* Inputs Modernos */
+.input-wrapper { margin-bottom: 18px; }
+
+label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+  letter-spacing: 0.5px;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(0, 120, 212, 0.1);
+}
+
+/* Botões com Efeito de Pressão */
+button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: var(--radius);
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.btn-primary { background: var(--primary); color: white; }
+.btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+
+.btn-success { background: var(--success); color: white; margin-top: 10px; }
+.btn-success:hover { background: var(--success-dark); transform: translateY(-1px); }
+
+button:active { transform: translateY(1px) scale(0.98); }
+
+.btn-logout {
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-top: 12px;
+  text-decoration: underline;
+}
+
+/* Log com Estética de Terminal */
+.log-section { margin-top: 20px; }
+
+.log-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  background: #cbd5e0;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+#log {
+  height: 200px; /* Aumentado de 140px para 200px */
+  background: #1a202c;
+  color: #a0aec0;
+  padding: 15px;
+  border-radius: 8px;
+  font-family: 'Consolas', 'Monaco', monospace;
+  font-size: 0.85rem; /* Aumentado para melhor leitura */
+  overflow-y: auto;
+  line-height: 1.6;
+  border: 1px solid #2d3748;
+}
+
+/* Animações */
+.fade-in {
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hidden { display: none; }
+
+.date-range {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 18px;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 25px 0;
+}

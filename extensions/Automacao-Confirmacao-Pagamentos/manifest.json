@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "Sydle One - Automação de Faturas",
+  "version": "0.1.0",
+  "description": "Automatiza verificação de status de faturas no Sydle One CRM",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "tabs",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://sumicity.sydle.one/*",
+    "https://*.firebaseio.com/*",
+    "https://*.googleapis.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://sumicity.sydle.one/*"],
+      "js": [
+        "firebase-app-compat.js",
+        "firebase-auth-compat.js",
+        "firebase-firestore-compat.js",
+        "firebase-config-compat.js",
+        "firebase-client-compat.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "firebase-app-compat.js",
+        "firebase-auth-compat.js",
+        "firebase-firestore-compat.js",
+        "firebase-config-compat.js",
+        "firebase-client-compat.js",
+        "icon.svg"
+      ],
+      "matches": ["https://sumicity.sydle.one/*"]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

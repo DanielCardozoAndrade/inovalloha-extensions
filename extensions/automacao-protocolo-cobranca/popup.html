@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="extension-body">
+    <div class="container">
+        <header>
+            <button id="btn-auto-data" class="btn-automacao">⚡ CAPTURAR DADOS AIR</button>
+            <button id="theme-switcher" class="theme-btn">Mudar Tema</button>
+        </header>
+
+                    <div class="form-section">
+                <h2>Negociação</h2>
+                <div class="radio-group">
+                    <label><input type="radio" name="negotiation-type" value="desconto" checked> À Vista</label>
+                    <label><input type="radio" name="negotiation-type" value="parcelado"> Parcelado</label>
+                </div>
+
+            <div class="form-section">
+                <label for="filter-contract">Filtrar por Contrato AIR (Opcional):</label>
+                <input type="text" id="filter-contract" placeholder="Ex: 4767251">
+            </div>
+
+                <div id="vista-options">
+                    <label>% Desconto:</label>
+                    <input type="number" id="discount-percentage" placeholder="Ex: 10">
+                    <p>Vencimento: <strong id="vista-due-date"></strong></p>
+                    <p>Final: <strong id="discounted-value">R$ 0,00</strong></p>
+                </div>
+
+                <div id="parcelado-options" class="hidden">
+                    <label>1ª Parcela:</label>
+                    <input type="number" id="parcela-1-valor" placeholder="Valor 1ª parcela">
+                    <p>Vencimento 1ª: <strong id="parcela-1-due-date"></strong></p>
+                    <div id="demais-parcelas-container"></div>
+                    <button type="button" id="add-installment-btn" class="btn">+ Parcela</button>
+                </div>
+            </div>
+
+        <form id="negotiation-form">
+            <div class="form-section">
+                <div class="form-group">
+                    <label for="client-name">Nome do Cliente:</label>
+                    <input type="text" id="client-name" placeholder="Nome capturado ou digitado" required>
+                </div>
+                <div class="form-group">
+                    <label>Canal:</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="contact-channel" value="CHAT"> CHAT</label>
+                        <label><input type="radio" name="contact-channel" value="VOZ" checked> VOZ</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <label for="invoices-paste-area">Faturas:</label>
+                <textarea id="invoices-paste-area" rows="4" placeholder="Faturas capturadas aparecerão aqui..."></textarea>
+                
+                <div class="info-grid">
+                    <div class="total-debt">Total: <span id="total-debt-value">R$ 0,00</span></div>
+                    <div class="churn-box">
+                        <p>Venc. Antigo: <span id="oldest-invoice-date">--/--/----</span></p>
+                        <p>Atraso: <span id="oldest-days-overdue">0</span> dias</p>
+                        <p>Status: <strong id="oldest-churn-status">Normal</strong></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section result-area">
+                <textarea id="generated-script" rows="10" readonly placeholder="O script aparecerá aqui após clicar em Gerar Script"></textarea>
+                <div class="button-group">
+                    <button type="submit" class="btn btn-primary">Gerar Script</button>
+                    <button type="button" id="copy-script-btn" class="btn">Copiar</button>
+                    <button type="button" id="clear-form-btn" class="btn btn-danger">Limpar</button>
+                </div>
+            </div>
+        </form>
+    </div>
+    <script src="popup.js"></script>
+</body>
+</html>

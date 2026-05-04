@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Inovalloha Automation Pro",
+  "version": "1.2.4",
+  "content_scripts": [
+    {
+      "matches": ["https://air.sumicity.net.br/*"],
+      "js": ["firebase-app.js", "firebase-auth.js", "firebase-firestore.js", "content.js"]
+    }
+  ]
+}

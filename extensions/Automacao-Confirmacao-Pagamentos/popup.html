@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Sydle One - Automação</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+  <!-- Tela de Login -->
+  <div id="loginScreen" class="container">
+    <h1>Automação Sydle One</h1>
+    <div class="card">
+      <div class="input-group">
+        <label for="emailInput">Email</label>
+        <input type="email" id="emailInput" placeholder="seu@email.com">
+      </div>
+      <div class="input-group">
+        <label for="passwordInput">Senha</label>
+        <input type="password" id="passwordInput" placeholder="••••••••">
+      </div>
+      <div id="loginError" class="error-msg" style="display:none"></div>
+      <button id="loginBtn" class="btn-primary">Entrar</button>
+    </div>
+  </div>
+
+  <!-- Tela Principal (após login) -->
+  <div id="mainScreen" class="container" style="display:none">
+    <div class="header">
+      <h1>Automação Sydle One</h1>
+      <div class="user-info">
+        <span id="userName"></span>
+        <button id="logoutBtn" class="btn-link">Sair</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <button id="startBtn" class="btn-primary">🚀 Iniciar Automação</button>
+    </div>
+
+    <div class="card">
+      <h3>Log</h3>
+      <div id="logOutput" class="log-output"></div>
+    </div>
+  </div>
+
+  <script src="firebase-app-compat.js"></script>
+  <script src="firebase-auth-compat.js"></script>
+  <script src="firebase-firestore-compat.js"></script>
+  <script src="firebase-config-compat.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

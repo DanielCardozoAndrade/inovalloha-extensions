@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Five9 Assistant - GIGA+ FIBRA",
+  "version": "1.0.0",
+  "description": "Sugere respostas automáticas para atendentes no Five9",
+  "permissions": ["activeTab", "scripting"],
+  "host_permissions": [
+    "https://app-scl.five9.com/*",
+    "https://app-atl.five9.com/*",
+    "https://login.five9.com/*",
+    "https://api.groq.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://app-scl.five9.com/*",
+        "https://app-atl.five9.com/*",
+        "https://login.five9.com/*"
+      ],
+      "js": ["rules.js", "gemini.js", "panel.js", "content.js"],
+      "css": ["panel.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["GigaIconA.png"],
+      "matches": ["https://app-scl.five9.com/*", "https://app-atl.five9.com/*", "https://login.five9.com/*"]
+    }
+  ],
+  "icons": {
+    "128": "icon.png"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "version": "1.0.0",
+  "app_name": "Sistema InovAlloha",
+  "github_user": "DanielCardozoAndrade",
+  "github_repo": "inovalloha-extensions",
+  "github_branch": "main",
+  "sites": [
+    {
+      "name": "Máscara SAC InovAlloha",
+      "url": "https://mascarasacinovalloha.web.app/"
+    },
+    {
+      "name": "Registro de Atendimento",
+      "url": "https://registroatendimento.web.app/"
+    }
+  ],
+  "extensions": [
+    {
+      "id": "automacao-protocolo-cobranca",
+      "name": "Automação Protocolo de Cobrança",
+      "description": "Captura dados do AIR, gera script de negociação e preenche protocolo automaticamente.",
+      "folder": "automacao-protocolo-cobranca",
+      "version": "1.3.2",
+      "enabled": true
+    },
+    {
+      "id": "confirmacao-pagamentos",
+      "name": "Automação Confirmação de Pagamentos",
+      "description": "Verifica status de faturas no Sydle One CRM e atualiza o Firebase.",
+      "folder": "Automacao-Confirmacao-Pagamentos",
+      "version": "0.1.0",
+      "enabled": true
+    },
+    {
+      "id": "envio-faturas",
+      "name": "Automação Envio de Faturas",
+      "description": "Envia faturas automaticamente via WhatsApp/e-mail pelo Air Sumicity.",
+      "folder": "Automacao-Envio-De-Faturas",
+      "version": "1.0.0",
+      "enabled": true
+    },
+    {
+      "id": "whatsapp-numero",
+      "name": "Automação WhatsApp (Vincular Número)",
+      "description": "Vincula automaticamente o número de WhatsApp dos clientes no Air Sumicity.",
+      "folder": "Automacao-WhatsApp",
+      "version": "1.2.4",
+      "enabled": true
+    },
+    {
+      "id": "five9-assistant",
+      "name": "GIGA+ Assistant (Five9)",
+      "description": "Assistente inteligente para atendimento no Five9 com scripts e sugestões por IA.",
+      "folder": "five9-assistant",
+      "version": "1.0.0",
+      "enabled": true
+    }
+  ]
+}
